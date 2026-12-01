@@ -1,0 +1,18 @@
+#if TranslatingPlatform
+    public import BCP_47
+    import Foundation
+    import Language
+    public import RFC_5646
+
+    extension BCP47.Tag {
+
+        public static var preferred: Self {
+            let identifier = Locale.current.language.languageCode?.identifier ?? "en"
+            do throws(IETF.RFC.`5646`.Error) {
+                return try Self(identifier)
+            } catch {
+                return .english
+            }
+        }
+    }
+#endif

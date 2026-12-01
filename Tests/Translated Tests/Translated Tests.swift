@@ -1,0 +1,372 @@
+import Testing
+
+@testable import Language
+@testable import Translated
+
+@Suite
+struct `Translated Tests` {
+
+    @Suite
+    struct `Edge Case` {
+
+        @Test
+        func `Empty translation dictionary`() {
+            let translated = Translated<String>(
+                default: "Default",
+                dictionary: [:]
+            )
+
+            #expect(translated[.english] == "Default")
+            #expect(translated[.dutch] == "Default")
+            #expect(translated[.french] == "Default")
+        }
+
+        @Test
+        func `Generic type other than String`() {
+            let translated = Translated<Int>(
+                default: 0,
+                dictionary: [
+
+                    .dutch: 2,
+                    .french: 3,
+                ]
+            )
+
+            #expect(translated[.dutch] == 2)
+            #expect(translated[.french] == 3)
+            #expect(translated[.german] == 0)
+        }
+
+        @Test
+        func `Very long language names`() {
+            let longString = String(repeating: "A", count: 1000)
+            let translated = Translated(
+                default: "Short",
+                dictionary: [.french: longString]
+            )
+
+            #expect(translated[.french] == longString)
+            #expect(translated[.dutch] == "Short")
+        }
+
+        @Test
+        func `Call as function syntax`() {
+            let translated = Translated(
+                default: "Default",
+                dictionary: [
+                    .dutch: "Hallo",
+                    .french: "Bonjour",
+                ]
+            )
+
+            #expect(translated(.dutch) == "Hallo")
+            #expect(translated(.french) == "Bonjour")
+            #expect(translated(.german) == "Default")
+        }
+
+        @Test
+        func `AllCases property returns all translations`() {
+            let translated = Translated(
+                default: "Default",
+                dictionary: [
+                    .dutch: "Hallo",
+                    .french: "Bonjour",
+                ]
+            )
+
+            let allCases = translated.allCases
+            #expect(allCases.contains("Hallo"))
+            #expect(allCases.contains("Bonjour"))
+            #expect(allCases.count == 2)
+        }
+    }
+}
+
+extension `Translated Tests` {
+    @Suite
+    struct `Basic Functionality` {
+
+        @Test
+        func `Creates translated value with default`() {
+            let translated = Translated<String>(
+                default: "Hello",
+                dictionary: [
+                    .dutch: "Hallo",
+                    .french: "Bonjour",
+                ]
+            )
+
+            #expect(translated.default == "Hello")
+            #expect(translated[.dutch] == "Hallo")
+            #expect(translated[.french] == "Bonjour")
+        }
+
+        @Test
+        func `Returns default when language not found`() {
+            let translated = Translated<String>(
+                default: "Hello",
+                dictionary: [.dutch: "Hallo"]
+            )
+
+            #expect(translated[.german] == "Hello")
+            #expect(translated[.spanish] == "Hello")
+        }
+
+        @Test
+        func `Updates translation via subscript`() {
+            var translated = Translated<String>(
+                default: "Hello",
+                dictionary: [:]
+            )
+
+            translated[.dutch] = "Hallo"
+            translated[.french] = "Bonjour"
+
+            #expect(translated[.dutch] == "Hallo")
+            #expect(translated[.french] == "Bonjour")
+        }
+    }
+
+    @Suite
+    struct Initializer {
+
+        @Test
+        func `Simple dictionary literal initializer`() {
+            let translated: Translated<String> = [.english: "Default Value"]
+
+            #expect(translated.default == "Default Value")
+            #expect(translated[.english] == "Default Value")
+            #expect(translated[.dutch] == "Default Value")
+        }
+    }
+
+    @Suite
+    struct `Language Fallback` {
+
+        @Test
+        func `Dutch falls back to English`() {
+            let translated = Translated(
+                default: "Default",
+                dictionary: [.english: "Hello"]
+            )
+
+            #expect(translated.dutch == "Hello")
+        }
+
+        @Test
+        func `Afrikaans falls back through chain`() {
+            let translated = Translated(
+                default: "Default",
+                dictionary: [
+                    .dutch: "Hallo",
+                    .english: "Hello",
+                ]
+            )
+
+            #expect(translated.afrikaans == "Hallo")
+        }
+
+        @Test
+        func `Complex fallback chain`() {
+            let translated = Translated(
+                default: "Default",
+                dictionary: [
+                    .spanish: "Hola",
+                    .english: "Hello",
+                ]
+            )
+
+            #expect(translated.basque == "Hola")
+
+            #expect(translated.catalan == "Hola")
+        }
+
+        @Test
+        func `Subscript accessor uses same fallback chains as properties`() {
+            let translated = Translated(
+                default: "Default",
+                dictionary: [
+                    .dutch: "Hallo",
+                    .spanish: "Hola",
+                    .english: "Hello",
+                ]
+            )
+
+            #expect(translated[.afrikaans] == translated.afrikaans)
+
+            #expect(translated[.basque] == translated.basque)
+            #expect(translated[.dutch] == translated.dutch)
+
+            #expect(translated[.german] == translated.german)
+
+            #expect(translated[.afrikaans] == "Hallo")
+
+            #expect(translated[.basque] == "Hola")
+            #expect(translated[.german] == "Hello")
+        }
+    }
+
+    @Suite
+    struct `String Concatenation` {
+
+        @Test
+        func `Concatenates two translated strings preserving all languages`() {
+            let greeting = Translated<String>(
+                default: "Hello",
+                dictionary: [
+                    .dutch: "Hallo",
+                    .french: "Bonjour",
+                ]
+            )
+
+            let name = Translated<String>(
+                default: " World",
+                dictionary: [
+                    .dutch: " Wereld",
+                    .spanish: " Mundo",
+                ]
+            )
+
+            let result = greeting + name
+
+            #expect(result.default == "Hello World")
+            #expect(result[.dutch] == "Hallo Wereld")
+            #expect(result[.french] == "Bonjour World")
+            #expect(result[.spanish] == "Hello Mundo")
+        }
+
+        @Test
+        func `Concatenates translated string with regular string`() {
+            let greeting = Translated<String>(
+                default: "Hello",
+                dictionary: [
+                    .dutch: "Hallo",
+                    .french: "Bonjour",
+                ]
+            )
+
+            let result = greeting + "!"
+
+            #expect(result.default == "Hello!")
+            #expect(result[.dutch] == "Hallo!")
+            #expect(result[.french] == "Bonjour!")
+        }
+
+        @Test
+        func `Prepends regular string to translated string`() {
+            let greeting = Translated<String>(
+                default: "World",
+                dictionary: [
+                    .dutch: "Wereld",
+                    .french: "Monde",
+                ]
+            )
+
+            let result = "Hello " + greeting
+
+            #expect(result.default == "Hello World")
+            #expect(result[.dutch] == "Hello Wereld")
+            #expect(result[.french] == "Hello Monde")
+        }
+    }
+
+    @Suite
+    struct `Protocol Conformance` {
+
+        @Test
+        func `Equatable conformance works correctly`() {
+            let translated1: Translated<String> = [.english: "Hello", .dutch: "Hallo"]
+            let translated2: Translated<String> = [.english: "Hello", .dutch: "Hallo"]
+            let translated3: Translated<String> = [.english: "Hi", .dutch: "Hallo"]
+
+            #expect(translated1 == translated2)
+            #expect(translated1 != translated3)
+        }
+
+        @Test
+        func `Hashable conformance works correctly`() {
+            let translated1: Translated<String> = [.english: "Hello", .dutch: "Hallo"]
+            let translated2: Translated<String> = [.english: "Hello", .dutch: "Hallo"]
+
+            let set: Set<Translated<String>> = [translated1, translated2]
+            #expect(set.count == 1)
+        }
+    }
+
+    @Suite
+    struct `Expressible By Dictionary Literal` {
+
+        @Test
+        func `Creates translated value from dictionary literal with English priority`() {
+            let translated: Translated<String> = [
+                .french: "Bonjour",
+                .dutch: "Hallo",
+                .english: "Hello",
+            ]
+
+            #expect(translated.default == "Hello")
+            #expect(translated[.english] == "Hello")
+            #expect(translated[.dutch] == "Hallo")
+            #expect(translated[.french] == "Bonjour")
+            #expect(translated[.german] == "Hello")
+        }
+
+        @Test
+        func `Uses first provided value when no English`() {
+            let translated: Translated<String> = [
+                .spanish: "Hola",
+                .dutch: "Hallo",
+                .afrikaans: "Hallo",
+            ]
+
+            #expect(translated.default == "Hola")
+            #expect(translated[.afrikaans] == "Hallo")
+            #expect(translated[.dutch] == "Hallo")
+            #expect(translated[.spanish] == "Hola")
+        }
+
+        @Test
+        func `Works with non-String types`() {
+            let translated: Translated<Int> = [
+                .dutch: 2,
+                .english: 1,
+                .french: 3,
+            ]
+
+            #expect(translated.default == 1)
+            #expect(translated[.english] == 1)
+            #expect(translated[.dutch] == 2)
+            #expect(translated[.french] == 3)
+            #expect(translated[.german] == 1)
+        }
+
+        @Test
+        func `Single item dictionary literal`() {
+            let translated: Translated<String> = [.german: "Hallo"]
+
+            #expect(translated.default == "Hallo")
+            #expect(translated[.german] == "Hallo")
+            #expect(translated[.english] == "Hallo")
+        }
+
+    }
+}
+
+extension `Translated Tests` {
+    @Suite
+    struct Concatenation {
+
+        @Test
+        func `Each side of a sum resolves through its own fallbacks`() {
+            let lhs = Translated<String>(default: "Hello ", dictionary: [.dutch: "Hallo "])
+            let rhs = Translated<String>(default: "world", dictionary: [.afrikaans: "wêreld"])
+
+            let sum = lhs + rhs
+
+            #expect(sum[.afrikaans] == lhs[.afrikaans] + rhs[.afrikaans])
+            #expect(sum[.afrikaans] == "Hallo wêreld")
+            #expect(sum[.dutch] == "Hallo world")
+            #expect(sum[.english] == "Hello world")
+        }
+    }
+}
