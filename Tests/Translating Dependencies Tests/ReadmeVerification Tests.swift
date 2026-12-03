@@ -124,29 +124,29 @@ extension `ReadmeVerification Tests` {
             }
         }
 
-#if TranslatingPlatform
-        @Test
-        func `Localized date formatting from README lines 150-160`() {
-            let date = Date()
-            let formatted = date.formatted(
-                date: .complete,
-                time: .shortened,
-                translated: true
-            )
+        #if TranslatingPlatform
+            @Test
+            func `Localized date formatting from README lines 150-160`() {
+                let date = Date()
+                let formatted = date.formatted(
+                    date: .complete,
+                    time: .shortened,
+                    translated: true
+                )
 
-            withDependencies {
-                $0.language = .english
-            } operation: {
-                #expect(!formatted.description.isEmpty)
-            }
+                withDependencies {
+                    $0.language = .english
+                } operation: {
+                    #expect(!formatted.description.isEmpty)
+                }
 
-            withDependencies {
-                $0.language = .dutch
-            } operation: {
-                #expect(!formatted.description.isEmpty)
+                withDependencies {
+                    $0.language = .dutch
+                } operation: {
+                    #expect(!formatted.description.isEmpty)
+                }
             }
-        }
-#endif
+        #endif
 
         @Test
         func `Generic translation container from README lines 166-179`() {

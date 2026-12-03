@@ -170,19 +170,19 @@ extension `TranslatedString Tests` {
         }
     }
 
-#if TranslatingPlatform
-    @Suite
-    struct `Date Extension` {
+    #if TranslatingPlatform
+        @Suite
+        struct `Date Extension` {
 
-        @Test
-        func `Date placeholder functionality`() {
-            let placeholder = datePlaceholder()
+            @Test
+            func `Date placeholder functionality`() {
+                let placeholder = datePlaceholder()
 
-            #expect(placeholder[.dutch] == "__ ________________ 2021")
-            #expect(placeholder[.english] == "________________ __, 2021")
+                #expect(placeholder[.dutch] == "__ ________________ 2021")
+                #expect(placeholder[.english] == "________________ __, 2021")
+            }
         }
-    }
-#endif
+    #endif
 
     @Suite
     struct `String Array Formatting` {
