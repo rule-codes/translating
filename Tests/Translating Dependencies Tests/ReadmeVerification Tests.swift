@@ -124,6 +124,7 @@ extension `ReadmeVerification Tests` {
             }
         }
 
+#if TranslatingPlatform
         @Test
         func `Localized date formatting from README lines 150-160`() {
             let date = Date()
@@ -145,6 +146,7 @@ extension `ReadmeVerification Tests` {
                 #expect(!formatted.description.isEmpty)
             }
         }
+#endif
 
         @Test
         func `Generic translation container from README lines 166-179`() {

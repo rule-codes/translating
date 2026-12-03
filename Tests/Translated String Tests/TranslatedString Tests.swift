@@ -170,6 +170,7 @@ extension `TranslatedString Tests` {
         }
     }
 
+#if TranslatingPlatform
     @Suite
     struct `Date Extension` {
 
@@ -181,6 +182,7 @@ extension `TranslatedString Tests` {
             #expect(placeholder[.english] == "________________ __, 2021")
         }
     }
+#endif
 
     @Suite
     struct `String Array Formatting` {
