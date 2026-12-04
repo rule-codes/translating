@@ -1,163 +1,22 @@
-import Language
-
 extension String {
+    static let period: Self = "."
+    static let comma: Self = ","
+    static let semicolon: Self = ";"
+    static let questionmark: Self = "?"
+    static let space: Self = "\u{00a0}"
 
-    public var any: Self {
-        if let first = self.first {
-            guard Set<String>.vowels.contains(String(first).lowercased()) else {
-                return "a \(self)"
-            }
-            return "an \(self)"
-        }
-        return self
-    }
-}
+    var period: String { self.ending(with: ".") }
 
-extension Set where Element == String {
+    var semicolon: String { self.ending(with: ";") }
 
-    public static let vowels: Self = ["a", "e", "i", "o", "u"]
+    var colon: String { self.ending(with: ":") }
 
-    public static let consonants: Self = [
-        "b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "p", "q", "r", "s", "t", "v", "w",
-        "x", "y", "z",
-    ]
-}
+    var comma: String { self.ending(with: ",") }
 
-extension String {
-    public static let nonBreakingSpace: Self = "\u{00a0}"
+    var questionmark: String { self.ending(with: "?") }
 
-    public func withNonBreakingSpace() -> Self {
-        self.replacing(" ", with: "\u{00a0}")
-    }
-}
-
-extension String {
-    public func `if`(_ bool: Bool, append string: String) -> Self {
-        bool ? self + string : self
-    }
-}
-
-extension String {
-    public static func period(_ string: Self) -> Self {
-        string.period
-    }
-
-    public var period: String {
-        guard let last = self.last else { return self }
-        guard last != "." else { return self }
-        return self + "."
-    }
-
-    public var semicolon: String {
-        guard let last = self.last else { return self }
-        guard last != ";" else { return self }
-        return self + ";"
-    }
-
-    public var colon: String {
-        guard let last = self.last else { return self }
-        guard last != ":" else { return self }
-        return self + ":"
-    }
-
-    public var comma: String {
-        guard let last = self.last else { return self }
-        guard last != "," else { return self }
-        return self + ","
-    }
-
-    public var questionmark: String {
-        guard let last = self.last else { return self }
-        guard last != "?" else { return self }
-        return self + "?"
-    }
-}
-
-extension String {
-    public func capitalizingFirstLetter() -> String {
-        return prefix(1).uppercased() + dropFirst()
-    }
-
-    public mutating func capitalizeFirstLetter() {
-        self = self.capitalizingFirstLetter()
-    }
-
-    public func lowercasingFirstLetter() -> String {
-        return prefix(1).lowercased() + dropFirst()
-    }
-
-    public mutating func lowercaseFirstLetter() {
-        self = self.lowercasingFirstLetter()
-    }
-
-    public var uppercasingFirst: String {
-        return prefix(1).uppercased() + dropFirst()
-    }
-
-    public var lowercasingFirst: String {
-        return prefix(1).lowercased() + dropFirst()
-    }
-}
-
-extension String {
-    public enum Placeholder {}
-
-    public static let placeholder: String = String.placeholder(.medium)
-
-    public static func placeholder(_ characters: Int, _ string: String = .space) -> String {
-        return String(repeating: string, count: characters)
-    }
-
-    public static func placeholder(
-        _ size: String.Placeholder.Size,
-        _ string: String = .space
-    )
-        -> String
-    {
-        switch size {
-        case .large: return String(repeating: string, count: 40)
-        case .medium: return String(repeating: string, count: 22)
-        case .small: return String(repeating: string, count: 10)
-        }
-    }
-}
-
-extension String.Placeholder {
-    public enum Size {
-        case large
-        case medium
-        case small
-    }
-}
-
-extension String {
-    public func trunc(length: Int, trailing: String = "…") -> String {
-        return (self.count > length) ? self.prefix(length) + trailing : self
-    }
-
-    public func ifEmpty(_ string: String) -> String {
-        return !(self.isEmpty) ? self : string
-    }
-
-    public func truncated(maxFilenameLength: Int, truncationIndicator: String = "[...]") -> String {
-        guard self.count > maxFilenameLength else { return self }
-
-        let truncatedLength = maxFilenameLength - truncationIndicator.count
-        guard truncatedLength > 0 else { return truncationIndicator }
-
-        let startIndex = self.startIndex
-        let endIndex = self.index(startIndex, offsetBy: truncatedLength / 2)
-        let secondStartIndex = self.index(self.endIndex, offsetBy: -truncatedLength / 2)
-
-        let firstPart = self[startIndex..<endIndex]
-        let secondPart = self[secondStartIndex..<self.endIndex]
-
-        return "\(firstPart)\(truncationIndicator)\(secondPart)"
-    }
-}
-
-extension String {
-    public func plural<A: Collection>(_ plural: String, _ collection: A) -> Self {
-        collection.count == 1 ? self : plural
+    private func ending(with mark: Character) -> String {
+        guard let last = self.last, last != mark else { return self }
+        return self + String(mark)
     }
 }

@@ -1,57 +1,39 @@
-public import Language
-public import Translated
-public import Translated_String
+#if Dependencies
+    public import Translating
 
-extension [String] {
+    extension [String] {
 
-    public func joined(language: Language, separator: [String].Separator) -> String {
-        self.joined(separator: TranslatedString(separator)(language))
-    }
-}
+        public func joined(language: BCP47.Tag, separator: Translating.Conjunction) -> String {
+            self.joined(separator: Translating.Text(separator)(language))
+        }
 
-extension [String] {
-
-    public func joined(separator: TranslatedString) -> TranslatedString {
-        .mapping({ language in
-            self.joined(separator: separator(language))
-        })
-    }
-}
-
-extension [String] {
-
-    public func joined(separator: [String].Separator) -> TranslatedString {
-        guard !self.isEmpty else { return "" }
-        guard self.count > 1 else { return .init(self[0]) }
-
-        return .mapping({ language in
-            let localizedSeparator = TranslatedString(separator)(language)
-
-            if self.count == 2 {
-                return "\(self[0]) \(localizedSeparator) \(self[1])"
+        public func joined(separator: Translating.Text) -> Translating.Text {
+            .mapping { language in
+                self.joined(separator: separator(language))
             }
+        }
 
-            let allButLast = Array(self.dropLast())
-            let lastItem = self[self.count - 1]
-            return "\(allButLast.joined(separator: ", ")), \(localizedSeparator) \(lastItem)"
-        })
-    }
-}
+        /// The items joined by commas, the last two by the conjunction in each language.
+        public func joined(separator: Translating.Conjunction) -> Translating.Text {
+            guard let last = self.last else { return "" }
+            guard self.count > 1 else { return .init(last) }
 
-extension [String] {
-
-    public func formattedList(separator: ListSeparator = .and) -> Translated<Self> {
-        .mapping({ language in
-            switch separator {
-            case .and:
-                return self.formattedItems(with: TranslatedString(.and)(language))
-
-            case .or:
-                return self.formattedItems(with: TranslatedString(.or)(language))
-
-            case .individual:
-                return self.formattedItems(with: "")
+            return .mapping { language in
+                let conjunction = Translating.Text(separator)(language)
+                let rest = self.dropLast()
+                if rest.count == 1 {
+                    return "\(rest.joined()) \(conjunction) \(last)"
+                }
+                return "\(rest.joined(separator: ", ")), \(conjunction) \(last)"
             }
-        })
+        }
+
+        /// The items as list lines: each ended with `;`, the last with `.`, and the one before last followed by the
+        /// conjunction, or by nothing when there is none.
+        public func listed(conjunction: Translating.Conjunction? = .and) -> Translating.Translated<Self> {
+            .mapping { language in
+                self.punctuated(sign: conjunction.map { Translating.Text($0)(language) } ?? "")
+            }
+        }
     }
-}
+#endif
