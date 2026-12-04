@@ -262,8 +262,8 @@
                 print("   Closure calls: \(closureCallCount)")
                 print("   Dictionary Time: \(dictionaryResult)")
                 print("   Dictionary Time (seconds): \(dictionaryTimeInSeconds)")
-                print("   Performance ratio: \(String(format: "%.2f", performanceRatio))x")
-                print("   Dictionary is \(String(format: "%.2f", performanceRatio))x faster")
+                print("   Performance ratio: \(performanceRatio.formatted(.number.precision(.fractionLength(2))))x")
+                print("   Dictionary is \(performanceRatio.formatted(.number.precision(.fractionLength(2))))x faster")
 
                 #expect(
                     closureCallCount == testLanguages.count + 1,
@@ -332,9 +332,9 @@
                         MemoryLayout<mach_task_basic_info_data_t>.size / MemoryLayout<integer_t>.size
                     )
 
-                    let kerr = withUnsafeMutablePointer(to: &info) {
-                        $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
-                            task_info(
+                    let kerr = unsafe withUnsafeMutablePointer(to: &info) {
+                        unsafe $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+                            unsafe task_info(
                                 mach_task_self_,
                                 task_flavor_t(MACH_TASK_BASIC_INFO),
                                 $0,
