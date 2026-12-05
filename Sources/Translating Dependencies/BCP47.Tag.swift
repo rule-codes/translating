@@ -1,7 +1,7 @@
 #if Dependencies
     public import Dependencies
     public import Translating
-    extension BCP47.Tag: @retroactive Dependency.Key {
+    extension IETF.BCP.`47`.Tag: @retroactive Dependency.Key {
 
         public static var liveValue: Self {
             .english

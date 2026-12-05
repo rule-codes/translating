@@ -148,7 +148,7 @@ extension `Text Tests` {
 
         @Test
         func `BCP47.Tag array sorting`() {
-            let languages: [BCP47.Tag] = [.spanish, .english, .dutch, .french]
+            let languages: [IETF.BCP.`47`.Tag] = [.spanish, .english, .dutch, .french]
             let sorted = languages.sort()
 
             let sortedStrings = sorted.map { "\($0)" }

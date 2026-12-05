@@ -1,4 +1,4 @@
-private let languageNames: [BCP47.Tag: Translating.Text] = [
+private let languageNames: [IETF.BCP.`47`.Tag: Translating.Text] = [
     .abkhazian: [.english: "abkhazian"],
     .afar: [.english: "afar"],
     .afrikaans: [.english: "afrikaans"],
@@ -197,7 +197,7 @@ private let languageNames: [BCP47.Tag: Translating.Text] = [
 ]
 
 extension Translating.Text {
-    public init(_ language: BCP47.Tag) {
+    public init(_ language: IETF.BCP.`47`.Tag) {
         self = languageNames[language] ?? [.english: String(describing: language)]
     }
 }

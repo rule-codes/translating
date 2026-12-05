@@ -37,9 +37,9 @@
 
             @Test
             func `BCP47.Tag dependency has correct default values`() {
-                #expect(BCP47.Tag.liveValue == .english)
-                #expect(BCP47.Tag.testValue == .english)
-                #expect(BCP47.Tag.previewValue == .english)
+                #expect(IETF.BCP.`47`.Tag.liveValue == .english)
+                #expect(IETF.BCP.`47`.Tag.testValue == .english)
+                #expect(IETF.BCP.`47`.Tag.previewValue == .english)
             }
 
             @Test
@@ -57,7 +57,7 @@
 
             @Test
             func `Languages dependency can be overridden`() {
-                let customLanguages: Set<BCP47.Tag> = [.dutch, .french]
+                let customLanguages: Set<IETF.BCP.`47`.Tag> = [.dutch, .french]
 
                 withDependencies {
                     $0.languages = customLanguages

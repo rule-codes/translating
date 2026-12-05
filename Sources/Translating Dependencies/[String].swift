@@ -3,7 +3,7 @@
 
     extension [String] {
 
-        public func joined(language: BCP47.Tag, separator: Translating.Conjunction) -> String {
+        public func joined(language: IETF.BCP.`47`.Tag, separator: Translating.Conjunction) -> String {
             self.joined(separator: Translating.Text(separator)(language))
         }
 

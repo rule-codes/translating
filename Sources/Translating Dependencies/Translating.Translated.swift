@@ -553,11 +553,11 @@
         ) {
             @Dependency(\.languages) var languages
 
-            var dictionary: [BCP47.Tag: A] = [:]
+            var dictionary: [IETF.BCP.`47`.Tag: A] = [:]
 
             dictionary.reserveCapacity(min(languages.count, 180))
 
-            let addIfIncluded = { (language: BCP47.Tag, value: A?) in
+            let addIfIncluded = { (language: IETF.BCP.`47`.Tag, value: A?) in
                 if let value, languages.contains(language) {
                     dictionary[language] = value
                 }

@@ -42,7 +42,7 @@
             }
 
             /// The text whose default is `format` in the current language, with an entry for each of the languages.
-            static func text(_ format: (BCP47.Tag) -> String) -> Translating.Text {
+            static func text(_ format: (IETF.BCP.`47`.Tag) -> String) -> Translating.Text {
                 @Dependency(\.language) var current
                 @Dependency(\.languages) var languages
                 return .init(

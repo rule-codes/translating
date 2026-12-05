@@ -67,7 +67,7 @@
 
             @Test
             func `Limited languages dependency`() throws {
-                let limitedLanguages: Set<BCP47.Tag> = [.english, .dutch, .french, .german, .spanish]
+                let limitedLanguages: Set<IETF.BCP.`47`.Tag> = [.english, .dutch, .french, .german, .spanish]
                 let clock = ContinuousClock()
                 var callCount = 0
 
@@ -219,7 +219,7 @@
 
             @Test
             func `Direct comparison - Closure vs Dictionary literal`() throws {
-                let testLanguages: Set<BCP47.Tag> = [.english, .dutch, .french, .german, .spanish]
+                let testLanguages: Set<IETF.BCP.`47`.Tag> = [.english, .dutch, .french, .german, .spanish]
 
                 var closureCallCount = 0
                 let closureResult = ContinuousClock().measure {

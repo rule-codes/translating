@@ -11,7 +11,7 @@
             self.init(default: english, dictionary: [.dutch: dutch, .english: english])
         }
 
-        private static func duration(_ components: DateComponents, in language: BCP47.Tag) -> String? {
+        private static func duration(_ components: DateComponents, in language: IETF.BCP.`47`.Tag) -> String? {
             let units: [(Int?, Translating.Plural<String>)] =
                 language == .dutch
                 ? [

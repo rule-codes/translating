@@ -5,14 +5,14 @@
     private enum LanguagesKey: Dependency.Key {}
 
     extension LanguagesKey {
-        static let liveValue: Set<BCP47.Tag> = Translating.languages
+        static let liveValue: Set<IETF.BCP.`47`.Tag> = Translating.languages
 
-        static let testValue: Set<BCP47.Tag> = Translating.languages
+        static let testValue: Set<IETF.BCP.`47`.Tag> = Translating.languages
     }
 
     extension Dependency.Values {
 
-        public var languages: Set<BCP47.Tag> {
+        public var languages: Set<IETF.BCP.`47`.Tag> {
             get { self[LanguagesKey.self] }
             set { self[LanguagesKey.self] = newValue }
         }

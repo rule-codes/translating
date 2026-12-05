@@ -2,7 +2,7 @@
     public import Foundation
     public import Translating
 
-    extension BCP47.Tag {
+    extension IETF.BCP.`47`.Tag {
 
         /// The language of the current locale, or English when it has no valid tag.
         public static var preferred: Self {

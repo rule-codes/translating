@@ -1,15 +1,15 @@
-public import BCP_47
+public import IETF_BCP_47
 
 extension Translating {
     public struct Translated<A> {
 
         package var `default`: A
 
-        package var dictionary: [BCP47.Tag: A]
+        package var dictionary: [IETF.BCP.`47`.Tag: A]
 
         public init(
             `default`: A,
-            dictionary: [BCP47.Tag: A]
+            dictionary: [IETF.BCP.`47`.Tag: A]
         ) {
             self.default = `default`
             self.dictionary = dictionary
@@ -44,23 +44,23 @@ extension Translating.Translated {
 }
 
 extension Translating.Translated {
-    public func callAsFunction(language: BCP47.Tag) -> A {
+    public func callAsFunction(language: IETF.BCP.`47`.Tag) -> A {
         self[language]
     }
 
-    public func callAsFunction(with language: BCP47.Tag) -> A {
+    public func callAsFunction(with language: IETF.BCP.`47`.Tag) -> A {
         callAsFunction(language: language)
     }
 
-    public func callAsFunction(in language: BCP47.Tag) -> A {
+    public func callAsFunction(in language: IETF.BCP.`47`.Tag) -> A {
         callAsFunction(language: language)
     }
 
-    public func callAsFunction(for language: BCP47.Tag) -> A {
+    public func callAsFunction(for language: IETF.BCP.`47`.Tag) -> A {
         callAsFunction(language: language)
     }
 
-    public func callAsFunction(_ language: BCP47.Tag) -> A {
+    public func callAsFunction(_ language: IETF.BCP.`47`.Tag) -> A {
         callAsFunction(language: language)
     }
 }
@@ -72,7 +72,7 @@ extension Translating.Translated {
 }
 
 extension Translating.Translated {
-    public subscript(language: BCP47.Tag) -> A {
+    public subscript(language: IETF.BCP.`47`.Tag) -> A {
         get {
 
             if let value = dictionary[language] {
@@ -86,7 +86,7 @@ extension Translating.Translated {
         }
     }
 
-    private func computeFallback(for language: BCP47.Tag) -> A {
+    private func computeFallback(for language: IETF.BCP.`47`.Tag) -> A {
         let fallbackChain = getFallbackChain(for: language)
 
         for fallbackLanguage in fallbackChain {
@@ -98,12 +98,12 @@ extension Translating.Translated {
         return `default`
     }
 
-    private func getFallbackChain(for language: BCP47.Tag) -> [BCP47.Tag] {
+    private func getFallbackChain(for language: IETF.BCP.`47`.Tag) -> [IETF.BCP.`47`.Tag] {
         languageFallbackChains[language] ?? [.english]
     }
 }
 
-private let languageFallbackChains: [BCP47.Tag: [BCP47.Tag]] = [
+private let languageFallbackChains: [IETF.BCP.`47`.Tag: [IETF.BCP.`47`.Tag]] = [
     .abkhazian: [.russian, .georgian, .english],
     .afar: [.amharic, .oromo, .somali, .tigrinya, .english],
     .afrikaans: [.dutch, .english],
@@ -1906,11 +1906,11 @@ extension Translating.Translated: Hashable where A: Hashable {}
 
 extension Translating.Translated: ExpressibleByDictionaryLiteral
 where A: RangeReplaceableCollection {
-    public typealias Key = BCP47.Tag
+    public typealias Key = IETF.BCP.`47`.Tag
     public typealias Value = A
 
     /// The English entry is the default; without one, the first entry is; an empty literal is empty.
-    public init(dictionaryLiteral elements: (BCP47.Tag, A)...) {
+    public init(dictionaryLiteral elements: (IETF.BCP.`47`.Tag, A)...) {
         let dictionary = Dictionary(uniqueKeysWithValues: elements)
         self.init(default: dictionary[.english] ?? elements.first?.1 ?? A(), dictionary: dictionary)
     }

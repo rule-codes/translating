@@ -4,9 +4,9 @@
 
     extension Dependency.Values {
 
-        public var language: BCP47.Tag {
-            get { self[BCP47.Tag.self] }
-            set { self[BCP47.Tag.self] = newValue }
+        public var language: IETF.BCP.`47`.Tag {
+            get { self[IETF.BCP.`47`.Tag.self] }
+            set { self[IETF.BCP.`47`.Tag.self] = newValue }
         }
     }
 #endif

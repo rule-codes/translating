@@ -22,7 +22,7 @@
 
             @Test
             func `Closure initializer uses languages dependency`() {
-                let customLanguages: Set<BCP47.Tag> = [.dutch, .french, .german]
+                let customLanguages: Set<IETF.BCP.`47`.Tag> = [.dutch, .french, .german]
 
                 withDependencies {
                     $0.languages = customLanguages
@@ -45,7 +45,7 @@
 
             @Test
             func `Closure initializer with limited languages dependency`() {
-                let limitedLanguages: Set<BCP47.Tag> = [.dutch, .english]
+                let limitedLanguages: Set<IETF.BCP.`47`.Tag> = [.dutch, .english]
 
                 withDependencies {
                     $0.languages = limitedLanguages
@@ -68,7 +68,7 @@
 
             @Test
             func `Mass initializer respects languages dependency`() {
-                let customLanguages: Set<BCP47.Tag> = [.dutch, .french]
+                let customLanguages: Set<IETF.BCP.`47`.Tag> = [.dutch, .french]
 
                 withDependencies {
                     $0.languages = customLanguages
@@ -90,7 +90,7 @@
 
             @Test
             func `Mass initializer with no matching languages`() {
-                let customLanguages: Set<BCP47.Tag> = [.italian, .portuguese]
+                let customLanguages: Set<IETF.BCP.`47`.Tag> = [.italian, .portuguese]
 
                 withDependencies {
                     $0.languages = customLanguages
@@ -182,7 +182,7 @@
 
             @Test
             func `Empty languages dependency`() {
-                let emptyLanguages: Set<BCP47.Tag> = []
+                let emptyLanguages: Set<IETF.BCP.`47`.Tag> = []
 
                 withDependencies {
                     $0.languages = emptyLanguages
@@ -198,7 +198,7 @@
 
             @Test
             func `Single language dependency`() {
-                let singleLanguage: Set<BCP47.Tag> = [.french]
+                let singleLanguage: Set<IETF.BCP.`47`.Tag> = [.french]
 
                 withDependencies {
                     $0.languages = singleLanguage

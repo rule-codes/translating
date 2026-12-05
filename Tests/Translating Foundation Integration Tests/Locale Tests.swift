@@ -12,13 +12,13 @@
 
             @Test
             func `BCP47.Tag.preferred returns a valid language`() {
-                let preferred = BCP47.Tag.preferred
+                let preferred = IETF.BCP.`47`.Tag.preferred
                 #expect(!String(describing: preferred).isEmpty)
             }
 
             @Test
             func `BCP47.Tag.preferred is consistent across calls`() {
-                #expect(BCP47.Tag.preferred == BCP47.Tag.preferred)
+                #expect(IETF.BCP.`47`.Tag.preferred == IETF.BCP.`47`.Tag.preferred)
             }
         }
 

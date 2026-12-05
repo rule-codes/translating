@@ -28,13 +28,13 @@ struct `Codable Tests` {
 
     private struct Fixture: Codable {
         var `default`: String
-        var dictionary: [BCP47.Tag: String]
+        var dictionary: [IETF.BCP.`47`.Tag: String]
     }
 
     private struct LegacyFixture: Codable {
         var `default`: String
-        var dictionary: [BCP47.Tag: String]
-        var fallbackCache: [BCP47.Tag: String]
+        var dictionary: [IETF.BCP.`47`.Tag: String]
+        var fallbackCache: [IETF.BCP.`47`.Tag: String]
     }
 
     @Test

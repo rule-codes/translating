@@ -358,7 +358,7 @@
                 let date = Date(timeIntervalSince1970: 1_641_024_000)
                 let formatted = date.translated(date: .numeric, time: .omitted)
 
-                let languages: [BCP47.Tag] = [
+                let languages: [IETF.BCP.`47`.Tag] = [
                     .english,
                     .dutch,
                     .french,

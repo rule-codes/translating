@@ -24,7 +24,7 @@ struct `Int Tests` {
 
     @Test
     func `No time unit duplicates another unit's value for the same language`() {
-        for language in [BCP47.Tag.dutch, .english, .french, .german, .spanish] {
+        for language in [IETF.BCP.`47`.Tag.dutch, .english, .french, .german, .spanish] {
             for (i, lhs) in Self.units.enumerated() {
                 for rhs in Self.units.dropFirst(i + 1) {
                     #expect(

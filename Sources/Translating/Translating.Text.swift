@@ -502,7 +502,7 @@ extension Translating.Text {
 extension Translating.Text {
     public init<Bound>(_ closedRange: ClosedRange<Bound>) where Bound: CustomStringConvertible {
         let english = "\(closedRange.lowerBound) up to and including \(closedRange.upperBound)"
-        let translations: [BCP47.Tag: String] = [
+        let translations: [IETF.BCP.`47`.Tag: String] = [
             .abkhazian: "\(closedRange.lowerBound) начиная с \(closedRange.upperBound)",
             .afar: "\(closedRange.lowerBound) kaxxa kee ta \(closedRange.upperBound)",
             .afrikaans: "\(closedRange.lowerBound) tot en met \(closedRange.upperBound)",
