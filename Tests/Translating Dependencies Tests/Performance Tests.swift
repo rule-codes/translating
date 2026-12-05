@@ -332,7 +332,7 @@
                         MemoryLayout<mach_task_basic_info_data_t>.size / MemoryLayout<integer_t>.size
                     )
 
-                    let kerr = unsafe withUnsafeMutablePointer(to: &info) {
+                    let kerr = withUnsafeMutablePointer(to: &info) {
                         unsafe $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
                             unsafe task_info(
                                 mach_task_self_,
