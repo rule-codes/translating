@@ -152,14 +152,10 @@
 
                         $0.languages = Set(Array(Translating.languages).prefix(20))
                     } operation: {
-                        var translatedStrings: [Translating.Translated<String>] = []
-                        translatedStrings.reserveCapacity(stringCount)
-
-                        (1...stringCount).forEach { i in
-                            let translated = Translating.Translated<String> { language in
+                        let translatedStrings = (1...stringCount).map { i in
+                            Translating.Translated<String> { language in
                                 "String \(i) in \(language)"
                             }
-                            translatedStrings.append(translated)
                         }
 
                         _ = translatedStrings[0][.english]
