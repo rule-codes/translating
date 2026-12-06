@@ -36,10 +36,9 @@
             }
 
             @Test
-            func `BCP47.Tag dependency has correct default values`() {
-                #expect(IETF.BCP.`47`.Tag.liveValue == .english)
-                #expect(IETF.BCP.`47`.Tag.testValue == .english)
-                #expect(IETF.BCP.`47`.Tag.previewValue == .english)
+            func `Language dependency is English by default`() {
+                @Dependency(\.language) var language
+                #expect(language == .english)
             }
 
             @Test
