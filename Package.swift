@@ -58,6 +58,8 @@ let package = Package(
             name: "Translating Dependencies Tests",
             dependencies: [
                 .target(name: "Translating Dependencies"),
+                .target(name: "Translating"),
+                .product(name: "Dependencies", package: "dependencies"),
                 .product(name: "Dependencies Test Support", package: "dependencies"),
             ]
         ),
@@ -73,6 +75,9 @@ let package = Package(
             name: "Translating Foundation Integration Tests",
             dependencies: [
                 .target(name: "Translating Foundation Integration"),
+                .target(name: "Translating Dependencies"),
+                .target(name: "Translating"),
+                .product(name: "Dependencies", package: "dependencies"),
                 .product(name: "Dependencies Test Support", package: "dependencies"),
             ]
         ),
