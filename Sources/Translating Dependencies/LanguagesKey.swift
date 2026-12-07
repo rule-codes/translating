@@ -1,5 +1,5 @@
 #if Dependencies
-    public import Dependencies
+    public import Dependency
     public import Translating
 
     private enum LanguagesKey: Dependency.Key {}

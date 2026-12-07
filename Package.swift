@@ -29,7 +29,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-639", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-3166", branch: "main"),
-        .package(url: "https://github.com/rule-codes/dependencies", branch: "main"),
+        .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
     ],
     targets: [
         .target(
@@ -51,7 +51,7 @@ let package = Package(
             name: "Translating Dependencies",
             dependencies: [
                 .target(name: "Translating"),
-                .product(name: "Dependencies", package: "dependencies"),
+                .product(name: "Dependency", package: "dependency"),
             ]
         ),
         .testTarget(
@@ -59,8 +59,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Translating Dependencies"),
                 .target(name: "Translating"),
-                .product(name: "Dependencies", package: "dependencies"),
-                .product(name: "Dependencies Test Support", package: "dependencies"),
+                .product(name: "Dependency", package: "dependency"),
+                .product(name: "Dependency Test Support", package: "dependency"),
             ]
         ),
 
@@ -77,8 +77,8 @@ let package = Package(
                 .target(name: "Translating Foundation Integration"),
                 .target(name: "Translating Dependencies"),
                 .target(name: "Translating"),
-                .product(name: "Dependencies", package: "dependencies"),
-                .product(name: "Dependencies Test Support", package: "dependencies"),
+                .product(name: "Dependency", package: "dependency"),
+                .product(name: "Dependency Test Support", package: "dependency"),
             ]
         ),
     ],

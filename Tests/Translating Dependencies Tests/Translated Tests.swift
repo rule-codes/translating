@@ -1,6 +1,6 @@
 #if Dependencies
-    import Dependencies
-    import Dependencies_Test_Support
+    import Dependency
+    import Dependency_Test_Support
     import Foundation
     import Testing
     import Translating

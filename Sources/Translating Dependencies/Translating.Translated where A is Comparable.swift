@@ -1,5 +1,5 @@
 #if Dependencies
-    import Dependencies
+    import Dependency
     public import Translating
     extension Translating.Translated: CustomStringConvertible where A == String {
 
