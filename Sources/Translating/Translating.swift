@@ -1,16 +1,13 @@
 public import IETF_BCP_47
 
-/// Values given in several languages, chosen by a BCP 47 language tag.
-public enum Translating {}
+@frozen public enum Translating {}
 
 extension Translating {
-    /// Text in several languages.
     public typealias Text = Translated<String>
 }
 
 extension Translating {
 
-    /// Every language this package names.
     public static let languages: Set<IETF.BCP.`47`.Tag> = [
         .abkhazian, .afar, .afrikaans, .akan, .albanian, .amharic, .arabic,
         .aragonese, .armenian, .assamese, .avaric, .avestan, .aymara,

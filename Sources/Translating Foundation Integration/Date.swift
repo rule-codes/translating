@@ -18,7 +18,6 @@
     #if Dependencies
         extension Date {
 
-            /// The date formatted in the current language and in each of the languages.
             public func translated(
                 date: FormatStyle.DateStyle,
                 time: FormatStyle.TimeStyle
@@ -41,7 +40,6 @@
                 }
             }
 
-            /// The text whose default is `format` in the current language, with an entry for each of the languages.
             static func text(_ format: (IETF.BCP.`47`.Tag) -> String) -> Translating.Text {
                 @Dependency(\.language) var current
                 @Dependency(\.languages) var languages

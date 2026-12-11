@@ -1,7 +1,6 @@
 #if Dependencies
     public import Translating
     extension [Translating.Text] {
-        /// The texts joined by commas, the last two by the conjunction in each language.
         public func joined(separator: Translating.Conjunction) -> Translating.Text {
             .mapping({ language in
                 let conjunction = Translating.Text(separator)(language)

@@ -1,6 +1,5 @@
 extension Translating {
-    /// The word that joins the last two items of a list.
-    public enum Conjunction: Sendable, Hashable, CaseIterable {
+    @frozen public enum Conjunction: Sendable, Hashable, CaseIterable {
         case and
         case or
         case andOr

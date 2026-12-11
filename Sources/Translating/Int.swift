@@ -13,7 +13,6 @@ extension Int {
 
     public var seconds: Translating.Text { self.counted(.second) }
 
-    /// The count followed by the unit, singular for one and plural otherwise.
     private func counted(
         _ unit: Translating.Translated<Translating.Plural<String>>
     )

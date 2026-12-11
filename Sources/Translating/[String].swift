@@ -1,5 +1,4 @@
 extension [String] {
-    /// Each item trimmed of `;`, `.` and `,`, ended with `;`, the one before last followed by `sign`, the last by `.`.
     package func punctuated(sign: String) -> [String] {
         let trim: Set<Character> = [";", ".", ","]
         let items = self.map { item in

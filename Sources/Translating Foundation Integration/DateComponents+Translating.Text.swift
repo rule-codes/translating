@@ -4,7 +4,6 @@
 
     extension Translating.Text {
 
-        /// The non-zero components, largest first, in English and Dutch; zero seconds when every component is zero.
         public init(_ dateComponents: DateComponents) {
             let english = Self.duration(dateComponents, in: .english) ?? "0 seconds"
             let dutch = Self.duration(dateComponents, in: .dutch) ?? "0 seconden"

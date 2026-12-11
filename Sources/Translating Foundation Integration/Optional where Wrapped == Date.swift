@@ -5,7 +5,6 @@
 
     extension Optional where Wrapped == Date {
 
-        /// The date's description, or a placeholder in its shape when there is no date.
         public func description(
             dateStyle: DateFormatter.Style = .long,
             timeStyle: DateFormatter.Style = .none

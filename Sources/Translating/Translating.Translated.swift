@@ -1,7 +1,7 @@
 public import IETF_BCP_47
 
 extension Translating {
-    public struct Translated<A> {
+    @frozen public struct Translated<A> {
 
         package var `default`: A
 
@@ -1909,7 +1909,6 @@ where A: RangeReplaceableCollection {
     public typealias Key = IETF.BCP.`47`.Tag
     public typealias Value = A
 
-    /// The English entry is the default; without one, the first entry is; an empty literal is empty.
     public init(dictionaryLiteral elements: (IETF.BCP.`47`.Tag, A)...) {
         let dictionary = Dictionary(uniqueKeysWithValues: elements)
         self.init(default: dictionary[.english] ?? elements.first?.1 ?? A(), dictionary: dictionary)

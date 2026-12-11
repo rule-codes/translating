@@ -1,5 +1,5 @@
 extension Translating.Plural {
-    public enum Variant: String, Codable, Hashable, Sendable {
+    @frozen public enum Variant: String, Codable, Hashable, Sendable {
 
         case single
 
@@ -8,7 +8,6 @@ extension Translating.Plural {
 }
 
 extension Translating.Plural.Variant {
-    /// The same form for a `Translating.Plural` of another element type.
     func carried<B>() -> Translating.Plural<B>.Variant {
         switch self {
         case .single: .single

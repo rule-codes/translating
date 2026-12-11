@@ -18,7 +18,6 @@
     }
     extension Translating.Translated {
 
-        /// The value in the current language, with an entry for each of the languages.
         public init(_ closure: (IETF.BCP.`47`.Tag) -> A) {
             self = .mapping(closure)
         }

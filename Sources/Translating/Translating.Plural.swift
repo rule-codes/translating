@@ -1,6 +1,6 @@
 extension Translating {
     @dynamicMemberLookup
-    public struct Plural<A> {
+    @frozen public struct Plural<A> {
 
         public let single: A
 
