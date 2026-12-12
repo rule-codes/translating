@@ -28,8 +28,10 @@
         }
 
         public func listed(conjunction: Translating.Conjunction? = .and) -> Translating.Translated<Self> {
-            .mapping { language in
-                self.punctuated(sign: conjunction.map { Translating.Text($0)(language) } ?? "")
+            let items = self.trimmedOfPunctuation
+            let sign = conjunction.map(Translating.Text.init)
+            return .mapping { language in
+                items.punctuating(sign: sign.map { $0(language) } ?? "")
             }
         }
     }

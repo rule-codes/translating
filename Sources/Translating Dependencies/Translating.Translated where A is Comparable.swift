@@ -28,10 +28,10 @@
             @Dependency(\.language) var language
             @Dependency(\.languages) var languages
 
-            return .init(
-                default: closure(language),
-                dictionary: Dictionary(uniqueKeysWithValues: languages.map { ($0, closure($0)) })
-            )
+            var dictionary: [IETF.BCP.`47`.Tag: A] = [:]
+            dictionary.reserveCapacity(languages.count)
+            for tag in languages { dictionary[tag] = closure(tag) }
+            return .init(default: closure(language), dictionary: dictionary)
         }
     }
 #endif
