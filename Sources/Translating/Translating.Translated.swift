@@ -21,7 +21,7 @@ extension Translating.Translated {
     public func map<B>(_ transform: (A) -> B) -> Translating.Translated<B> {
         Translating.Translated<B>(
             default: transform(self.default),
-            dictionary: self.dictionary.mapValues(transform)
+            dictionary: self.dictionary.isEmpty ? [:] : self.dictionary.mapValues(transform)
         )
     }
 
