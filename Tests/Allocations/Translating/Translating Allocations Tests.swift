@@ -7,13 +7,13 @@
     import Translating
 
     extension Allocations {
-        nonisolated(unsafe) static let translating1: IETF.BCP.`47`.Tag = IETF.BCP.`47`.Tag.abkhazian
-        nonisolated(unsafe) static let translating2: Swift.Int = 1
-        nonisolated(unsafe) static let translating5: Translating.Conjunction = Translating.Conjunction.and
-        nonisolated(unsafe) static let translating8: Translating.Text = Translating.Text.empty
-        nonisolated(unsafe) static let translating9: Swift.ClosedRange<Swift.Int> = Self.translating2...Self.translating2
-        nonisolated(unsafe) static let translating12: Swift.Array<Swift.Int> = [Self.translating2]
-        nonisolated(unsafe) static let translating13: (IETF.BCP.`47`.Tag, Swift.Array<Swift.Int>) = (Self.translating1, Self.translating12)
+        static let translating1: IETF.BCP.`47`.Tag = IETF.BCP.`47`.Tag.abkhazian
+        static let translating2: Swift.Int = 1
+        static let translating5: Translating.Conjunction = Translating.Conjunction.and
+        static let translating8: Translating.Text = Translating.Text.empty
+        static let translating9: Swift.ClosedRange<Swift.Int> = Self.translating2...Self.translating2
+        static let translating12: [Swift.Int] = [Self.translating2]
+        static let translating13: (IETF.BCP.`47`.Tag, [Swift.Int]) = (Self.translating1, Self.translating12)
 
         @Test
         func `Int.days allocates 1`() {
@@ -77,7 +77,7 @@
 
         @Test
         func `Translating.Translated.init(dictionaryLiteral:) allocates 4`() {
-            Self.record("Translating.Translated.init(dictionaryLiteral:)", expected: 4) { Benchmark.consume(Translating.Translated<Array<Int>>(dictionaryLiteral: Self.translating13)) }
+            Self.record("Translating.Translated.init(dictionaryLiteral:)", expected: 4) { Benchmark.consume(Translating.Translated<[Int]>(dictionaryLiteral: Self.translating13)) }
         }
     }
 #endif

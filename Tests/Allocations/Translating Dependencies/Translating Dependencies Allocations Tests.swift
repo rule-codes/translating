@@ -4,7 +4,7 @@
     import Translating_Dependencies
 
     extension Allocations {
-        nonisolated(unsafe) static let translating1: [Swift.String] = ["a", "b"]
+        static let translating1: [Swift.String] = ["a", "b"]
 
         @Test
         func `[String].listed(conjunction:) allocates 202`() {
